@@ -1,9 +1,9 @@
 'use client';
 
-import { useRef } from 'react';
-import { FaGithub } from 'react-icons/fa';
+import { useEffect, useRef, useState } from 'react';
+import { FaGithub, FaQq } from 'react-icons/fa';
 import { SiGmail } from 'react-icons/si';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Copy } from 'lucide-react';
 import AnimatedHeading from '@/components/ui/AnimateHeading';
 import { gsap, useGSAP } from '@/lib/gsap';
 import { EASE } from '@/lib/motion';
@@ -13,6 +13,12 @@ import { useReducedMotion } from '@/lib/useReducedMotion';
 const Contact = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
+  const [copyStatus, setCopyStatus] = useState<'copied' | 'error' | null>(null);
+  useEffect(() => {
+    if (!copyStatus) return;
+    const timer = setTimeout(() => setCopyStatus(null), 3000);
+    return () => clearTimeout(timer);
+  }, [copyStatus]);
   const contacts = [
     {
       name: 'GitHub',
@@ -31,6 +37,15 @@ const Contact = () => {
       label: '通过 Gmail 给我发邮件',
       Icon: SiGmail,
       iconClass: 'bg-accent text-ink group-hover:bg-accent-light',
+    },
+    {
+      name: 'QQ',
+      detail: site.qq,
+      description: '点击复制 QQ 号',
+      href: undefined,
+      label: '复制我的 QQ 号 ' + site.qq,
+      Icon: FaQq,
+      iconClass: 'bg-[#a9c9d0] text-ink group-hover:bg-[#c0dce1]',
     },
   ];
 
@@ -62,33 +77,48 @@ const Contact = () => {
             className="text-[clamp(2.5rem,7vw,6.5rem)] mb-5 text-light"
           />
           <p className="text-base sm:text-lg leading-relaxed text-gray-soft">
-            在 GitHub 看看我在做什么，或发封邮件聊聊。
+            在 GitHub 看看我在做什么，也欢迎通过邮件或 QQ 交流。
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-0 mt-10 sm:mt-14 md:mt-16">
-            {contacts.map(({ name, detail, description, href, label, Icon, iconClass }, index) => (
-              <a
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-0 mt-10 sm:mt-14 md:mt-16">
+            {contacts.map(({ name, detail, description, href, label, Icon, iconClass }, index) => {
+              const Tag = name === 'QQ' ? 'button' : 'a';
+              return (
+              <Tag
                 key={name}
                 href={href}
-                target="_blank"
-                rel="noopener noreferrer"
+                type={name === 'QQ' ? 'button' : undefined}
+                target={href ? '_blank' : undefined}
+                rel={href ? 'noopener noreferrer' : undefined}
+                onClick={name === 'QQ' ? async () => {
+                  try {
+                    await navigator.clipboard.writeText(site.qq);
+                    setCopyStatus('copied');
+                  } catch {
+                    setCopyStatus('error');
+                  }
+                } : undefined}
                 aria-label={label}
                 className={
-                  'contact-link group flex flex-col items-center text-center rounded-2xl px-4 py-7 sm:py-10 outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-surface ' +
-                  (index === 1 ? 'border-t sm:border-t-0 sm:border-l border-white/10' : '')
+                  'contact-link group w-full min-w-0 cursor-pointer flex flex-col items-center text-center rounded-2xl px-4 py-7 sm:py-10 outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-surface ' +
+                  (index > 0 ? 'border-t md:border-t-0 md:border-l border-white/10' : '')
                 }
               >
                 <span className={
                   'relative grid place-items-center w-28 h-28 sm:w-32 sm:h-32 lg:w-36 lg:h-36 rounded-[2rem] shadow-[0_16px_36px_-18px_rgba(0,0,0,0.65)] transition-all duration-300 motion-safe:group-hover:-translate-y-2 motion-safe:group-hover:-rotate-3 ' + iconClass
                 }>
                   <Icon className="w-12 h-12 sm:w-14 sm:h-14" aria-hidden="true" />
-                  <ArrowUpRight className="absolute right-3 top-3 w-4 h-4 opacity-0 group-hover:opacity-70 group-focus-visible:opacity-70 transition-opacity" aria-hidden="true" />
+                  {name === 'QQ' ? <Copy className="absolute right-3 top-3 w-4 h-4 opacity-0 group-hover:opacity-70 group-focus-visible:opacity-70 transition-opacity" aria-hidden="true" /> : <ArrowUpRight className="absolute right-3 top-3 w-4 h-4 opacity-0 group-hover:opacity-70 group-focus-visible:opacity-70 transition-opacity" aria-hidden="true" />}
                 </span>
                 <h3 className="mt-7 font-display text-2xl sm:text-3xl font-semibold tracking-tight text-cream">{name}</h3>
                 <span className="mt-3 font-mono text-xs sm:text-sm text-warm-light break-all">{detail}</span>
                 <span className="mt-3 text-sm text-gray-soft transition-colors group-hover:text-cream">{description}</span>
-              </a>
-            ))}
+              </Tag>
+              );
+            })}
           </div>
+          <p role="status" aria-live="polite" className="min-h-6 mt-4 text-center text-sm text-warm-light">
+            {copyStatus === 'copied' ? 'QQ 号已复制' : copyStatus === 'error' ? '请手动复制 QQ 号：' + site.qq : ''}
+          </p>
         </div>
       </div>
     </section>

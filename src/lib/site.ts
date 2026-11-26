@@ -2,6 +2,7 @@
 export const site = {
   name: 'takemetothehighest', firstName: 'takemetothe', lastName: 'highest',
   handle: 'takemetothehighest', brand: 'takemetothehighest', email: 'suxun89@gmail.com', resumeUrl: '',
+  qq: '3573760561',
   location: '待填写', timeZone: 'Asia/Taipei', timeZoneLabel: 'UTC+8',
   url: process.env.NEXT_PUBLIC_SITE_URL ||
     (process.env.VERCEL_PROJECT_PRODUCTION_URL
