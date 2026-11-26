@@ -148,7 +148,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
 
   return (
     <TransitionRouter
-      auto={true}
+      auto={false}
       leave={(next: () => void, _from?: string, to?: string) => {
         if (lenis?.current) lenis.current.stop();
         const isGoingToProject = to ? to.startsWith('/projects/') : false;
