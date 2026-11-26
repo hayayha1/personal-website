@@ -26,7 +26,7 @@ export default function Home() {
         <MarqueeStrip />
         <CurvedSectionDivider curveColor="var(--color-cream)" bottomColor="var(--color-ink)" />
         <div className="relative z-25 bg-ink overflow-hidden">
-          <Contact formEnabled={process.env.NEXT_PUBLIC_STATIC_EXPORT !== '1' && Boolean(process.env.RESEND_API_KEY || process.env.GMAIL_APP_PASSWORD)} />
+          <Contact />
           <Footer />
         </div>
       </HomeScrollOrchestrator>
