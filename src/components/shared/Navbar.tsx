@@ -709,7 +709,7 @@ const Navbar: React.FC<NavbarProps> = ({ hamburgerOnly = false }) => {
               {links.filter((l) => !l.menuOnly).map((link) => (
                 <AnimatedLink key={link.href}>
                   <a
-                    href={link.href}
+                    href={assetPath(link.href)}
                     onClick={(e) => {
                       e.preventDefault();
                       handleLinkClick(link.href);
