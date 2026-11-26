@@ -16,7 +16,7 @@ const Contact = () => {
   const contacts = [
     {
       name: 'GitHub',
-      detail: 'hayayha1',
+      detail: socials.github.href,
       description: '看看我的项目与代码',
       href: socials.github.href,
       label: '访问我的 GitHub 主页',
